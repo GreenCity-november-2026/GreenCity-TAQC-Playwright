@@ -20,6 +20,6 @@ export class PageFactory {
   }
 
   createNewsDetailPage(): NewsDetailPage {
-  return new NewsDetailPage(this.page, this);
-}
+    return new NewsDetailPage(this.page, this);
+  }
 }

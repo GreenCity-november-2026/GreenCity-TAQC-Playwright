@@ -1,4 +1,5 @@
 import { Locator, Page } from "@playwright/test";
+import { en } from "../../../config/en";
 import { GreenCityPage } from "../green-city.page";
 import type { PageFactory } from "../../page.factory";
 import type { NewsListPage } from "./news-list.page";
@@ -17,7 +18,7 @@ export class NewsDetailPage extends GreenCityPage {
     this.root = page.locator("app-eco-news-detail");
     this.title = this.root.locator(".news-title");
     this.backToNewsLink = this.root.getByRole("link", {
-      name: "Back to News",
+      name: en.news.backToNews,
     });
   }
 

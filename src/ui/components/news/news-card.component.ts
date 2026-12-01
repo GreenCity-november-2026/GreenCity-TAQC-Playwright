@@ -17,7 +17,7 @@ export class NewsCard extends BaseComponent {
   }
 
   async open(): Promise<NewsDetailPage> {
-    await this.root.locator("a[href*='/greenCity/news/']").click();
+    await this.root.getByRole("heading", { level: 3 }).click();
     return this.factory.createNewsDetailPage();
   }
 }
