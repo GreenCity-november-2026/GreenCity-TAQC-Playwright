@@ -2,6 +2,7 @@ import type { Page } from "@playwright/test";
 import { HomePage } from "./pages/homepage/home.page";
 import { NewsListPage } from "./pages/news/news-list.page";
 import { ProfilePage } from "./pages/profile/profile.page";
+import { NewsDetailPage } from "./pages/news/news-detail.page";
 
 export class PageFactory {
   constructor(private readonly page: Page) {}
@@ -16,5 +17,9 @@ export class PageFactory {
 
   createProfilePage(): ProfilePage {
     return new ProfilePage(this.page, this);
+  }
+
+  createNewsDetailPage(): NewsDetailPage {
+    return new NewsDetailPage(this.page, this);
   }
 }
