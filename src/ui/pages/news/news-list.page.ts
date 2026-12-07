@@ -13,6 +13,11 @@ export class NewsListPage extends GreenCityPage {
   readonly activeAdsFilter: Locator;
   readonly activeFilters: Locator;
   readonly itemsCount: Locator;
+  readonly searchIcon: Locator;
+  readonly searchInput: Locator;
+  readonly clearSearchIcon: Locator;
+  readonly emptyStateTitle: Locator;
+  readonly emptyStateDescription: Locator;
 
   constructor(
     page: Page,
@@ -33,6 +38,23 @@ export class NewsListPage extends GreenCityPage {
       '[aria-label="filter by items"] .global-tag-clicked',
     );
     this.itemsCount = this.root.locator("app-remaining-count h2");
+    this.searchIcon = this.root.locator(".search-img");
+
+    this.searchInput = this.root.getByPlaceholder(en.news.search.placeholder);
+
+    this.clearSearchIcon = this.root.locator('img[alt="cancel search"]');
+
+    this.emptyStateTitle = this.root
+      .locator("app-no-data")
+      .getByRole("heading", {
+        name: en.news.emptyState.title,
+      });
+
+    this.emptyStateDescription = this.root
+      .locator("app-no-data")
+      .getByText(en.news.emptyState.description, {
+        exact: true,
+      });
   }
 
   async open(): Promise<void> {
@@ -54,5 +76,17 @@ export class NewsListPage extends GreenCityPage {
   async getItemsCount(): Promise<number> {
     const text = await this.itemsCount.innerText();
     return parseInt(text, 10);
+  }
+
+  async openSearch(): Promise<void> {
+    await this.searchIcon.click();
+  }
+
+  async searchNews(query: string): Promise<void> {
+    await this.searchInput.fill(query);
+  }
+
+  async clearSearch(): Promise<void> {
+    await this.clearSearchIcon.click();
   }
 }

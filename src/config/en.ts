@@ -4,6 +4,9 @@ export const en = {
     filters: {
       ads: "Ads",
     },
+    search: {
+      placeholder: "Search",
+    },
     itemsFound: (count: number) => `${count} items found`,
 
     emptyState: {
