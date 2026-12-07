@@ -5,6 +5,7 @@ test("Guest searches Eco News by keyword", async ({ homePage, page }) => {
   const newsListPage = await homePage.header.openEcoNews();
   const query = "Lviv";
 
+  await expect(newsListPage.newsCards.first()).toBeVisible();
   await newsListPage.openSearch();
   await expect(newsListPage.searchInput).toBeVisible();
 
