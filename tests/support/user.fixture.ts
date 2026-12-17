@@ -9,8 +9,6 @@ type UserFixtures = {
 };
 
 export const test = base.extend<UserFixtures>({
-  storageState: "playwright/.auth/user.json",
-
   pages: async ({ page }, use) => {
     await use(new PageFactory(page));
   },
