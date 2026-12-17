@@ -9,11 +9,13 @@ type UiFixtures = {
 };
 
 export const test = base.extend<UiFixtures>({
-  page: async ({ page }, use) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("language", "en");
+  page: async ({ page, locale }, use) => {
+    const language = locale === "uk-UA" ? "uk" : "en";
+
+    await page.addInitScript((language) => {
+      localStorage.setItem("language", language);
       sessionStorage.removeItem("EcoNews-filter");
-    });
+    }, language);
     await use(page);
   },
   pages: async ({ page }, use) => {
