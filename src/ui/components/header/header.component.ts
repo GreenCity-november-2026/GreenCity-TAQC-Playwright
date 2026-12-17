@@ -8,6 +8,7 @@ export class HeaderComponent extends BaseComponent {
   readonly logo: Locator;
   readonly signInLink: Locator;
   readonly ecoNewsLink: Locator;
+  readonly userName: Locator;
 
   constructor(
     page: Page,
@@ -19,6 +20,7 @@ export class HeaderComponent extends BaseComponent {
     this.logo = this.root.locator('img[src$="logo.svg"]');
     this.signInLink = this.root.locator("a.header_sign-in-link");
     this.ecoNewsLink = this.root.locator('a[href="#/greenCity/news"]');
+    this.userName = this.root.locator("#header_user-wrp .user-name");
   }
 
   async openSignIn(): Promise<AuthModal> {
