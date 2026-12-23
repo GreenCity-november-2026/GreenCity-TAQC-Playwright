@@ -1,13 +1,14 @@
-import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
+import { defineConfig, devices } from "@playwright/test";
+import dotenv from "dotenv";
 
 dotenv.config({ quiet: true });
 
-const baseUiUrl = process.env.BASE_UI_URL ?? 'https://www.greencity.cx.ua/#/greenCity';
+const baseUiUrl =
+  process.env.BASE_UI_URL ?? "https://www.greencity.cx.ua/#/greenCity";
 
 export default defineConfig({
-  testDir: './tests',
-  testMatch: '**/*.spec.ts',
+  testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
@@ -16,24 +17,40 @@ export default defineConfig({
   expect: {
     timeout: 10_000,
   },
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }],
-  ],
+  reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: new URL(baseUiUrl).origin,
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
+    video: "retain-on-failure",
     actionTimeout: 10_000,
     navigationTimeout: 30_000,
   },
   projects: [
     {
-      name: 'chromium',
+      name: "auth-setup",
+      testMatch: "**/auth.setup.ts",
       use: {
-        ...devices['Desktop Chrome'],
+        ...devices["Desktop Chrome"],
         viewport: { width: 1920, height: 1080 },
+      },
+    },
+    {
+      name: "chromium",
+      testMatch: "**/ui/**/*.spec.ts",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1920, height: 1080 },
+      },
+    },
+    {
+      name: "chromium-user",
+      testMatch: "**/user/**/*.spec.ts",
+      dependencies: ["auth-setup"],
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1920, height: 1080 },
+        storageState: "playwright/.auth/user.json",
       },
     },
   ],
