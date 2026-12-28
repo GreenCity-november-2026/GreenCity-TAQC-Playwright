@@ -28,7 +28,16 @@ export default defineConfig({
   },
   projects: [
     {
+      name: "auth-setup",
+      testMatch: "**/auth.setup.ts",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1920, height: 1080 },
+      },
+    },
+    {
       name: "chromium",
+      testMatch: "**/ui/**/*.spec.ts",
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1920, height: 1080 },
@@ -37,10 +46,21 @@ export default defineConfig({
     },
     {
       name: "uk",
+      testMatch: "**/ui/**/*.spec.ts",
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 1920, height: 1080 },
         locale: "uk-UA",
+      },
+    },
+    {
+      name: "chromium-user",
+      testMatch: "**/user/**/*.spec.ts",
+      dependencies: ["auth-setup"],
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: { width: 1920, height: 1080 },
+        storageState: "playwright/.auth/user.json",
       },
     },
   ],
