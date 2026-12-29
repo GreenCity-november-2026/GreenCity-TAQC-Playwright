@@ -1,5 +1,4 @@
 import { test, expect } from "../support/ui.fixture";
-import { en } from "../../src/config/en";
 
 test("Guest searches Eco News by keyword", async ({ homePage, page }) => {
   const newsListPage = await homePage.header.openEcoNews();
@@ -37,6 +36,7 @@ test("Guest searches Eco News by keyword", async ({ homePage, page }) => {
 test("Guest sees empty state when no news matches search", async ({
   homePage,
   page,
+  translations,
 }) => {
   const newsListPage = await homePage.header.openEcoNews();
 
@@ -48,18 +48,29 @@ test("Guest sees empty state when no news matches search", async ({
 
   await expect(newsListPage.emptyStateTitle).toBeVisible();
   await expect(newsListPage.emptyStateDescription).toBeVisible();
+  await expect(newsListPage.emptyStateDescription).toHaveText(
+    translations.news.emptyState.description,
+  );
 
-  await expect(newsListPage.itemsCount).toHaveText(en.news.itemsFound(0));
+  await expect(newsListPage.itemsCount).toHaveText(
+    translations.news.itemsFound(0),
+  );
   await expect(newsListPage.newsCards).toHaveCount(0);
 });
 
-test("Guest clears Eco News search", async ({ homePage, page }) => {
+test("Guest clears Eco News search", async ({
+  homePage,
+  page,
+  translations,
+}) => {
   const newsListPage = await homePage.header.openEcoNews();
 
   await newsListPage.openSearch();
   await newsListPage.searchNews("zzzz-no-such-news");
 
-  await expect(newsListPage.itemsCount).toHaveText(en.news.itemsFound(0));
+  await expect(newsListPage.itemsCount).toHaveText(
+    translations.news.itemsFound(0),
+  );
 
   await newsListPage.clearSearch();
 

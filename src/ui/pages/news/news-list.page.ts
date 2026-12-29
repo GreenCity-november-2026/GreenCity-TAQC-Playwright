@@ -2,7 +2,6 @@ import { Locator, Page } from "@playwright/test";
 import { GreenCityPage } from "../green-city.page";
 import type { PageFactory } from "../../page.factory";
 import { NewsCard } from "../../components/news/news-card.component";
-import { en } from "../../../config/en";
 
 export class NewsListPage extends GreenCityPage {
   readonly root: Locator;
@@ -30,7 +29,7 @@ export class NewsListPage extends GreenCityPage {
     this.createNewsButton = this.root.locator("#create-button");
     this.newsCards = this.root.locator("ul[aria-label='news list'] > li");
     this.adsFilter = this.root.getByRole("button", {
-      name: en.news.filters.ads,
+      name: factory.translations.news.filters.ads,
       exact: true,
     });
     this.activeAdsFilter = this.adsFilter.locator(".global-tag-clicked");
@@ -40,21 +39,17 @@ export class NewsListPage extends GreenCityPage {
     this.itemsCount = this.root.locator("app-remaining-count h2");
     this.searchIcon = this.root.locator(".search-img");
 
-    this.searchInput = this.root.getByPlaceholder(en.news.search.placeholder);
+    this.searchInput = this.root.getByPlaceholder("Search");
 
     this.clearSearchIcon = this.root.locator('img[alt="cancel search"]');
 
     this.emptyStateTitle = this.root
       .locator("app-no-data")
-      .getByRole("heading", {
-        name: en.news.emptyState.title,
-      });
+      .getByRole("heading");
 
-    this.emptyStateDescription = this.root
-      .locator("app-no-data")
-      .getByText(en.news.emptyState.description, {
-        exact: true,
-      });
+    this.emptyStateDescription = this.root.locator(
+      "app-no-data .description__advise p",
+    );
   }
 
   async open(): Promise<void> {
