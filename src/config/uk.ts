@@ -5,7 +5,7 @@ export const uk = {
       ads: "Реклама",
     },
     search: {
-      placeholder: "Search",
+      placeholder: "Пошук",
     },
     itemsFound: (count: number) => {
       const lastTwo = count % 100;
@@ -24,12 +24,12 @@ export const uk = {
     },
 
     emptyState: {
-      title: "На жаль, більше новин не знайдено",
+      title: "На жаль, новин не знайдено",
       description:
-        "Ми не знайшли більше новин. Будь ласка, змініть фільтри, щоб отримати інший результат.",
+        "Ніяких новин знайти не вдалося. Будь ласка, поміняйте фільтри, щоб отримати результат.",
     },
 
-    backToNews: "Повернутися до новин",
+    backToNews: "Повернутися",
   },
 
   auth: {

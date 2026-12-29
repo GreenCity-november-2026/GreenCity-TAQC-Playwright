@@ -1,9 +1,9 @@
 import { test, expect } from "../support/ui.fixture";
-import { en } from "../../src/config/en";
 
 test("Guest opens a news item and returns to the list", async ({
   homePage,
   page,
+  translations,
 }) => {
   const newsListPage = await homePage.header.openEcoNews();
 
@@ -18,7 +18,10 @@ test("Guest opens a news item and returns to the list", async ({
   const returnedNewsListPage = await newsDetailPage.backToNews();
 
   await expect(page).toHaveURL(/#\/greenCity\/news$/);
-  await expect(returnedNewsListPage.heading).toHaveText(en.news.heading, {
-    ignoreCase: true,
-  });
+  await expect(returnedNewsListPage.heading).toHaveText(
+    translations.news.heading,
+    {
+      ignoreCase: true,
+    },
+  );
 });
